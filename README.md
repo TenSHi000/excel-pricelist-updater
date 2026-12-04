@@ -1,33 +1,34 @@
-Excel Pricelist Updater
+# Excel Pricelist Updater
 
-Aplicación de escritorio desarrollada en Python con CustomTkinter y openpyxl para automatizar la actualización de listas de precios en Excel a partir de un archivo de inventario.
+Aplicación de escritorio desarrollada en **Python** con **CustomTkinter** y **openpyxl** para automatizar la actualización de listas de precios en Excel a partir de un archivo de inventario.
 
-Contexto y problema que resuelve
+---
 
-En esquemas de distribución (Almacén → Distribuidores → Tiendas), cada actualización periódica de inventario obliga a revisar manualmente múltiples listas de precios (por tipo de cliente o descuento) para identificar qué productos ya no tienen existencia.
+## Contexto y problema que resuelve
+
+En esquemas de distribución (**Almacén → Distribuidores → Tiendas**), cada actualización periódica de inventario obliga a revisar manualmente múltiples listas de precios (por tipo de cliente o descuento) para identificar qué productos ya no tienen existencia.
 
 Esta aplicación automatiza ese proceso:
 
-Lee el archivo de inventario actualizado proporcionado por almacén.
+1. **Lee** el archivo de inventario actualizado proporcionado por almacén.
+2. **Compara** las existencias contra una o varias listas de precios en Excel.
+3. **Resalta** automáticamente en rojo y negrita las filas de los productos agotados o inexistentes en inventario, manteniendo intactas las listas limpias de productos disponibles.
 
-Compara las existencias contra una o varias listas de precios en Excel.
+---
 
-Resalta automáticamente en rojo y negrita las filas de los productos agotados o inexistentes en inventario, manteniendo intactas las listas limpias de productos disponibles.
+## Características principales
 
-Características principales
+* **Validación del inventario base:** verifica que el archivo seleccionado cumpla con el formato esperado antes de procesar.
+* **Procesamiento por lotes:** permite cargar múltiples listas de precios simultáneamente (`.xlsx`, `.xlsm`, `.xltx`, `.xltm`) y eliminar archivos de la selección antes de ejecutar.
+* **Interfaz responsiva con barra de progreso:** ejecuta el análisis y guardado en un hilo secundario (`threading`) para evitar que la ventana se congele con archivos grandes.
+* **Formato inteligente en Excel:** detecta celdas combinadas y bloques por fila para aplicar el resaltado en rojo sin romper el diseño original de las tablas.
+* **Exportación segura:** guarda las nuevas listas actualizadas en la carpeta de destino seleccionada sin sobrescribir los archivos originales.
 
-Validación del inventario base: Verifica que el archivo seleccionado cumpla con el formato esperado antes de procesar.
+---
 
-Procesamiento por lotes: Permite cargar múltiples listas de precios simultáneamente (.xlsx, .xlsm, .xltx, .xltm) y eliminar archivos de la selección antes de ejecutar.
+## Estructura del proyecto
 
-Interfaz responsiva con barra de progreso: Ejecuta el análisis y guardado en un hilo secundario (threading) para evitar que la ventana se congele con archivos grandes.
-
-Formato inteligente en Excel: Detecta celdas combinadas y bloques por fila para aplicar el resaltado en rojo sin romper el diseño original de las tablas.
-
-Exportación segura: Guarda las nuevas listas actualizadas en la carpeta de destino seleccionada sin sobrescribir los archivos originales.
-
-Estructura del proyecto
-
+```text
 excel-pricelist-updater/
 ├── core/
 │   └── update_lists.py              # Lógica de lectura de inventario, comparación y estilo en Excel
@@ -44,49 +45,59 @@ excel-pricelist-updater/
 ├── main.py                          # Punto de entrada de la aplicación
 ├── requirements.txt                 # Dependencias del proyecto
 └── .gitignore
+```
 
+---
 
-Tecnologías utilizadas
+## Tecnologías utilizadas
 
-Python 3
+* **Python 3**
+* **Tkinter / CustomTkinter** — Interfaz gráfica moderna de escritorio.
+* **openpyxl** — Lectura, análisis de estilos y modificación de libros de Excel.
+* **Pillow** — Manejo de imágenes e íconos en la interfaz.
 
-Tkinter / CustomTkinter — Interfaz gráfica moderna de escritorio
+---
 
-openpyxl — Lectura, análisis de estilos y modificación de libros de Excel
+## Instalación y uso
 
-Pillow — Manejo de imágenes e íconos en la interfaz
+1. **Clona el repositorio:**
 
-Instalación y uso
+   ```bash
+   git clone [https://github.com/TenSHi000/excel-pricelist-updater.git](https://github.com/TenSHi000/excel-pricelist-updater.git)
+   cd excel-pricelist-updater
+   ```
 
-Clona el repositorio:
+2. **Crea y activa un entorno virtual:**
 
-git clone https://github.com/TenSHi000/excel-pricelist-updater.git
-cd excel-pricelist-updater
+   ```bash
+   python -m venv .venv
+   ```
 
-
-Crea y activa un entorno virtual:
-
-python -m venv .venv
-# En Windows:
+   * **En Windows:**
+```bash
 .venv\Scripts\activate
-# En macOS / Linux:
+```
+   * **En macOS / Linux:**
+```bash
 source .venv/bin/activate
+```
 
+3. **Instala las dependencias:**
 
-Instala las dependencias:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-pip install -r requirements.txt
+4. **Ejecuta la aplicación:**
 
+   ```bash
+   python main.py
+   ```
 
-Ejecuta la aplicación:
+---
 
-python main.py
+## Flujo de uso en la aplicación
 
-
-Flujo de uso en la aplicación
-
-Paso 1 — Inventario actualizado: Haz clic en Seleccionar inventario y elige el Excel con las existencias actuales.
-
-Paso 2 — Listas de precios a actualizar: Haz clic en Agregar listas de precios y selecciona una o varias listas.
-
-Actualizar: Presiona Actualizar Listas, elige la carpeta donde se guardarán los resultados y espera a que finalice la barra de progreso.
+1. **Paso 1 — Inventario actualizado:** haz clic en **Seleccionar inventario** y elige el archivo de Excel con las existencias actuales.
+2. **Paso 2 — Listas de precios a actualizar:** haz clic en **Agregar listas de precios** y selecciona una o varias listas.
+3. **Actualizar:** presiona **Actualizar Listas**, elige la carpeta donde se guardarán los resultados y espera a que finalice la barra de progreso.
